@@ -19,20 +19,51 @@ const FloatIcon = () => (
     </svg>
 );
 
+const SunlightRays = () => (
+    <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-8 h-screen bg-cyan-200/10 transform -skew-x-12 animate-sway-slow animation-delay-[-2s]"></div>
+        <div className="absolute top-0 left-1/2 w-12 h-screen bg-cyan-200/10 transform -skew-x-12 animate-sway animation-delay-[-4s]"></div>
+        <div className="absolute top-0 left-3/4 w-6 h-screen bg-cyan-200/10 transform -skew-x-12 animate-sway-slow"></div>
+    </div>
+);
+
+
 const Bubbles = () => (
     <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        {Array.from({ length: 20 }).map((_, i) => {
+        {Array.from({ length: 40 }).map((_, i) => {
+            const size = Math.random() * 10 + 5;
             const style = {
                 left: `${Math.random() * 100}%`,
-                width: `${Math.random() * 10 + 5}px`,
-                height: `${Math.random() * 10 + 5}px`,
+                width: `${size}px`,
+                height: `${size}px`,
                 animationDelay: `${Math.random() * 10}s`,
-                animationDuration: `${Math.random() * 10 + 5}s`,
+                animationDuration: `${Math.random() * 10 + 8}s`,
             };
-            return <div key={i} className="bubble" style={style} />;
+            return <div key={i} className="bubble"><div className="bubble-inner" style={{animationDelay: `${Math.random() * 2}s`}}></div></div>;
         })}
     </div>
 );
+
+const FloatBubbles = ({ isMoving }: { isMoving: boolean }) => {
+    if (!isMoving) return null;
+
+    return (
+        <div className="absolute top-1/2 left-1/2 w-24 h-32 -translate-x-1/2 -translate-y-1/2 scale-50 pointer-events-none">
+            {Array.from({ length: 12 }).map((_, i) => {
+                const size = Math.random() * 8 + 3;
+                const style = {
+                    left: `${Math.random() * 70 + 15}%`,
+                    width: `${size}px`,
+                    height: `${size}px`,
+                    animationDelay: `${Math.random() * 1.5}s`,
+                    animationDuration: `${Math.random() * 2 + 1.5}s`,
+                };
+                return <div key={i} className="float-bubble" style={style}></div>;
+            })}
+        </div>
+    );
+};
+
 
 const CuteFish = ({ color = 'bg-orange-400', secondaryColor = 'border-l-orange-500' }) => (
     <div className="relative w-10 h-6 filter drop-shadow">
@@ -72,6 +103,38 @@ const CuteAnglerFish = () => (
     </div>
 );
 
+const CuteSeaTurtle = () => (
+    <div className="relative w-16 h-12 filter drop-shadow">
+        <div className="absolute top-2 left-2 w-12 h-8 bg-green-600 rounded-full"></div>
+        <div className="absolute top-4 -left-1 w-5 h-5 bg-green-500 rounded-full"></div>
+        <div className="absolute top-5 left-1 w-1.5 h-1.5 bg-black rounded-full"></div>
+        <div className="absolute top-0 left-4 w-10 h-10 bg-green-800 rounded-t-full rounded-b-lg border-2 border-green-900"></div>
+        <div className="absolute top-2 left-0 w-6 h-3 bg-green-500 rounded-full transform -rotate-45 animate-sway animation-delay-[-0.5s]"></div>
+        <div className="absolute top-2 right-0 w-6 h-3 bg-green-500 rounded-full transform rotate-45 animate-sway"></div>
+    </div>
+);
+
+const CuteSeahorse = () => (
+    <div className="relative w-8 h-12 filter drop-shadow animate-sway-slow">
+        <div className="absolute top-2 left-2 w-5 h-10 bg-yellow-500 rounded-t-full rounded-br-full"></div>
+        <div className="absolute top-0 left-0 w-4 h-4 bg-yellow-500 rounded-full"></div>
+        <div className="absolute top-1 left-1 w-1.5 h-1.5 bg-black rounded-full"></div>
+        <div className="absolute bottom-0 left-4 w-3 h-5 bg-yellow-500 rounded-bl-full rounded-tl-full border-l-2 border-yellow-600"></div>
+    </div>
+);
+
+const CuteCrab = () => (
+    <div className="relative w-12 h-8 filter drop-shadow-sm">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-10 h-6 bg-red-500 rounded-lg"></div>
+        <div className="absolute top-0 left-3 w-1.5 h-3 bg-red-400 rounded-t-full"></div>
+        <div className="absolute -top-1 left-2.5 w-1 h-1 bg-white rounded-full"><div className="w-0.5 h-0.5 bg-black rounded-full"></div></div>
+        <div className="absolute top-0 right-3 w-1.5 h-3 bg-red-400 rounded-t-full"></div>
+        <div className="absolute -top-1 right-2.5 w-1 h-1 bg-white rounded-full"><div className="w-0.5 h-0.5 bg-black rounded-full"></div></div>
+        <div className="absolute top-2 -left-2 w-4 h-3 bg-red-500 rounded-l-full transform rotate-12"></div>
+        <div className="absolute top-2 -right-2 w-4 h-3 bg-red-500 rounded-r-full transform -rotate-12"></div>
+    </div>
+);
+
 const Kelp = ({ height = 'h-24' }) => (
     <div className={`relative ${height} w-4 animate-sway filter drop-shadow-sm`} style={{transformOrigin: 'bottom center'}}>
         <div className="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-green-700 to-green-500 rounded-t-md opacity-90"></div>
@@ -89,10 +152,12 @@ const SeaAnemone = () => (
 
 
 const seaCreatures = [
-  { id: 'fish1', Component: () => <CuteFish color="bg-orange-400" secondaryColor="border-l-orange-500" />, minDepth: 0, maxDepth: 600, count: 3, speed: [12, 18] },
-  { id: 'fish2', Component: () => <CuteFish color="bg-blue-400" secondaryColor="border-l-blue-500" />, minDepth: 100, maxDepth: 800, count: 2, speed: [15, 20] },
-  { id: 'jelly', Component: CuteJellyfish, minDepth: 400, maxDepth: 1500, count: 4, speed: [25, 35] },
-  { id: 'angler', Component: CuteAnglerFish, minDepth: 1200, maxDepth: 2000, count: 2, speed: [18, 28] },
+  { id: 'fish1', Component: () => <CuteFish color="bg-orange-400" secondaryColor="border-l-orange-500" />, minDepth: 0, maxDepth: 600, count: 3, speed: [1, 2] },
+  { id: 'fish2', Component: () => <CuteFish color="bg-blue-400" secondaryColor="border-l-blue-500" />, minDepth: 100, maxDepth: 800, count: 2, speed: [0.8, 1.5] },
+  { id: 'jelly', Component: CuteJellyfish, minDepth: 400, maxDepth: 1500, count: 4, speed: [0.3, 0.8] },
+  { id: 'angler', Component: CuteAnglerFish, minDepth: 1200, maxDepth: 2000, count: 2, speed: [0.5, 1] },
+  { id: 'turtle', Component: CuteSeaTurtle, minDepth: 50, maxDepth: 700, count: 1, speed: [0.4, 0.8] },
+  { id: 'seahorse', Component: CuteSeahorse, minDepth: 200, maxDepth: 900, count: 3, speed: [0.1, 0.3] },
 ];
 
 const seaPlants = [
@@ -101,44 +166,111 @@ const seaPlants = [
     { id: 'anemone1', Component: SeaAnemone, minDepth: 200, maxDepth: 1500, count: 7 },
 ];
 
+const seaFloorCreatures = [
+    // FIX: Wrap CuteCrab in an arrow function to ensure a consistent component signature and prevent a type error.
+    { id: 'crab', Component: () => <CuteCrab />, minDepth: 500, maxDepth: 2000, count: 5 },
+];
+
+interface CreatureInstance {
+    id: string;
+    Component: () => JSX.Element;
+    x: number;
+    y: number; // percentage
+    speedX: number;
+    phase: number;
+    amplitude: number;
+    frequency: number;
+    rotation: number;
+    minDepth: number;
+    maxDepth: number;
+}
+
 const SeaLife = ({ depth }: { depth: number }) => {
+    // Fix: Explicitly type the state. Initializing with `[]` caused TypeScript to infer
+    // the type as `never[]`, leading to an error when updating the state.
+    const [creatureInstances, setCreatureInstances] = React.useState<CreatureInstance[]>([]);
+
+    React.useEffect(() => {
+        const instances = seaCreatures.flatMap(creature => 
+            Array.from({ length: creature.count }).map((_, i) => {
+                const fromLeft = Math.random() > 0.5;
+                const speed = Math.random() * (creature.speed[1] - creature.speed[0]) + creature.speed[0];
+                return {
+                    id: `${creature.id}-${i}`,
+                    Component: creature.Component,
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * 90 + 5, // percentage
+                    speedX: (fromLeft ? 1 : -1) * speed,
+                    phase: Math.random() * Math.PI * 2,
+                    amplitude: Math.random() * 15 + 5,
+                    frequency: Math.random() * 0.05 + 0.02,
+                    rotation: Math.random() * 10 - 5,
+                    minDepth: creature.minDepth,
+                    maxDepth: creature.maxDepth,
+                };
+            })
+        );
+        setCreatureInstances(instances);
+    }, []);
+
+    const animationFrameRef = React.useRef<number>();
+
+    const animate = React.useCallback(() => {
+        setCreatureInstances(prevInstances => 
+            prevInstances.map(instance => {
+                const depthSlowdownFactor = 1.0 - (depth / MAX_DEPTH) * 0.85;
+                let newX = instance.x + instance.speedX * depthSlowdownFactor;
+
+                // Screen wrapping logic
+                const creatureWidth = 100;
+                if (instance.speedX > 0 && newX > window.innerWidth + creatureWidth) {
+                    newX = -creatureWidth;
+                    instance.y = Math.random() * 90 + 5;
+                } else if (instance.speedX < 0 && newX < -creatureWidth) {
+                    newX = window.innerWidth + creatureWidth;
+                    instance.y = Math.random() * 90 + 5;
+                }
+                
+                return {
+                    ...instance,
+                    x: newX,
+                    phase: instance.phase + (instance.frequency * depthSlowdownFactor),
+                };
+            })
+        );
+        animationFrameRef.current = requestAnimationFrame(animate);
+    }, [depth]);
+
+    React.useEffect(() => {
+        animationFrameRef.current = requestAnimationFrame(animate);
+        return () => {
+            if (animationFrameRef.current) {
+                cancelAnimationFrame(animationFrameRef.current);
+            }
+        };
+    }, [animate]);
+
     return (
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-            {seaCreatures.map(creature => {
-                const isVisible = depth >= creature.minDepth && depth <= creature.maxDepth;
-                const depthSlowdownFactor = (depth / MAX_DEPTH) * 2;
+            {creatureInstances.map(instance => {
+                const isVisible = depth >= instance.minDepth && depth <= instance.maxDepth;
+                const yOffset = Math.sin(instance.phase) * instance.amplitude;
+                const rotation = Math.sin(instance.phase * 0.5) * instance.rotation;
 
-                return Array.from({ length: creature.count }).map((_, i) => {
-                  const baseDuration = Math.random() * (creature.speed[1] - creature.speed[0]) + creature.speed[0];
-                  const duration = baseDuration * (1 + depthSlowdownFactor);
-                  const fromLeft = Math.random() > 0.5;
-
-                  const isJelly = creature.id === 'jelly';
-                  const wobbleAnimationName = isJelly ? 'swim-lifelike-jelly' : 'swim-lifelike-movement';
-                  const wobbleDuration = isJelly ? Math.random() * 4 + 3 : Math.random() * 5 + 4;
-                  
-                  return (
-                    <div 
-                        key={`${creature.id}-${i}`}
+                return (
+                    <div
+                        key={instance.id}
                         className={`absolute transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
                         style={{
-                            top: `${Math.random() * 90 + 5}%`,
-                            animation: `${fromLeft ? 'swim-across-left' : 'swim-across-right'} ${duration}s linear infinite`,
-                            animationDelay: `-${Math.random() * duration}s`,
+                            top: `${instance.y}%`,
+                            left: 0,
+                            willChange: 'transform',
+                            transform: `translateX(${instance.x}px) translateY(${yOffset}px) rotate(${rotation}deg) scaleX(${instance.speedX > 0 ? 1 : -1})`,
                         }}
                     >
-                        <div 
-                            style={{
-                                animation: `${wobbleAnimationName} ${wobbleDuration}s ease-in-out infinite`,
-                                animationDelay: `-${Math.random() * wobbleDuration}s`,
-                                transform: fromLeft ? 'none' : 'scaleX(-1)', // Handle direction flip
-                            }}
-                        >
-                          <creature.Component />
-                        </div>
+                        <instance.Component />
                     </div>
-                  )
-                });
+                );
             })}
         </div>
     );
@@ -161,6 +293,21 @@ const Seabed = ({ depth }: { depth: number }) => {
                     </div>
                 ));
             })}
+             {seaFloorCreatures.map(creature => {
+                const isVisible = depth >= creature.minDepth && depth <= creature.maxDepth;
+                return Array.from({ length: creature.count }).map((_, i) => (
+                    <div
+                        key={`${creature.id}-${i}`}
+                        className={`absolute bottom-2 animate-scuttle transition-opacity duration-1000 ${isVisible ? 'opacity-90' : 'opacity-0'}`}
+                        style={{
+                            animationDuration: `${Math.random() * 10 + 15}s`,
+                            animationDelay: `${Math.random() * 15}s`,
+                        }}
+                    >
+                        <creature.Component />
+                    </div>
+                ));
+            })}
         </div>
     );
 };
@@ -170,11 +317,13 @@ const Map: React.FC<MapProps> = ({ depth, gameState }) => {
   // Calculate vertical position. Starts at 5%, goes down to 90%.
   const topPosition = 5 + (depth / MAX_DEPTH) * 85;
   const isBobbing = gameState === GameState.Idle || gameState === GameState.Collecting;
+  const isMoving = gameState === GameState.Diving || gameState === GameState.Surfacing;
 
   return (
     <>
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-cyan-400 via-blue-600 to-indigo-900 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-[6%] bg-cyan-300/50"></div>
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-sky-300 via-cyan-600 to-indigo-900 overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-[6%] bg-sky-200/50"></div>
+        <SunlightRays />
         <Bubbles />
       </div>
       <div 
@@ -195,27 +344,59 @@ const Map: React.FC<MapProps> = ({ depth, gameState }) => {
         <div className={isBobbing ? 'animate-bob' : ''}>
             <FloatIcon />
         </div>
+        <FloatBubbles isMoving={isMoving} />
       </div>
       <style>{`
+        .bubble {
+          position: absolute;
+          bottom: -30px;
+          border-radius: 50%;
+          animation: rise infinite ease-in;
+          transform: translateX(0);
+        }
+        .bubble-inner {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+            border-radius: 50%;
+            animation: wobble 2s ease-in-out infinite;
+        }
+
         @keyframes rise {
           0% {
             transform: translateY(0);
             opacity: 0;
           }
           10%, 90% {
-            opacity: 0.8;
+            opacity: 1;
           }
           100% {
-            transform: translateY(-100vh);
+            transform: translateY(-105vh);
             opacity: 0;
           }
         }
-        .bubble {
-          position: absolute;
-          bottom: -20px;
-          background-color: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
-          animation: rise infinite ease-in;
+        
+        @keyframes wobble {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(-15px); }
+        }
+
+        .float-bubble {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50%;
+            background: rgba(200, 230, 255, 0.5);
+            animation: float-rise infinite ease-out;
+        }
+        @keyframes float-rise {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-150px);
+                opacity: 0;
+            }
         }
 
         @keyframes bob {
@@ -242,26 +423,17 @@ const Map: React.FC<MapProps> = ({ depth, gameState }) => {
             animation: sway-slow 6s ease-in-out infinite;
         }
 
-        /* New animations for smoother, more lifelike movement */
-        @keyframes swim-across-left {
-          from { left: -150px; }
-          to { left: 100vw; }
+        @keyframes scuttle {
+          0% { transform: translateX(-100px); }
+          48% { transform: translateX(calc(100vw + 50px)); }
+          49% { opacity: 0; }
+          50% { transform: translateX(calc(100vw + 50px)) scaleX(-1); }
+          51% { opacity: 0.9; }
+          98% { transform: translateX(-100px) scaleX(-1); }
+          100% { transform: translateX(-100px); }
         }
-        @keyframes swim-across-right {
-          from { left: 100vw; }
-          to { left: -150px; }
-        }
-        @keyframes swim-lifelike-movement {
-          0% { transform: translateY(0px) rotate(2deg); }
-          25% { transform: translateY(-8px) rotate(-3deg); }
-          50% { transform: translateY(5px) rotate(4deg); }
-          75% { transform: translateY(-5px) rotate(-1deg); }
-          100% { transform: translateY(0px) rotate(2deg); }
-        }
-        /* Jellyfish have more of an up/down pulse */
-        @keyframes swim-lifelike-jelly {
-          0%, 100% { transform: translateY(0px) rotate(-2deg); }
-          50% { transform: translateY(-15px) rotate(2deg); }
+        .animate-scuttle {
+            animation: scuttle infinite linear;
         }
       `}</style>
     </>
