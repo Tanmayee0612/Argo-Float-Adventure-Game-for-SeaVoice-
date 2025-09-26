@@ -1,0 +1,5 @@
+{
+  "name": "Argo Float Adventure",
+  "description": "A fun, interactive game where you control a virtual Argo float to explore the ocean, collect data, and earn badges. Learn interesting facts about our oceans powered by the Gemini API.",
+  "requestFramePermissions": []
+}
